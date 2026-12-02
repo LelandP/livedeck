@@ -110,7 +110,7 @@ impl VideoOutputs {
     /// - `show` receives a slot's new frame as an image. Runs on the UI thread.
     /// - `redraw` asks the window to redraw after the given delay (for example with
     ///   `Weak::upgrade_in_event_loop` and a `slint::Timer`). Called from mpv threads, so it must
-    ///   not block or call mpv. Video asks at most once per refresh of `rate`.
+    ///   not block or call mpv. Video asks about once per refresh of `rate` (`pace::wait`).
     pub fn attach(
         window: &slint::Window,
         size: impl Fn(Slot) -> (u32, u32) + 'static,
